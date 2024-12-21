@@ -198,7 +198,8 @@ SOONG_CONFIG_qtidisplay += \
     target_uses_unaligned_nv21_zsl \
     target_uses_unaligned_ycrcb \
     target_uses_ycrcb_camera_preview \
-    target_uses_ycrcb_venus_camera_preview
+    target_uses_ycrcb_venus_camera_preview \
+    target_needs_raw10_buffer_fix
 
 # Set default values for qtidisplay config
 SOONG_CONFIG_qtidisplay_composer_version ?= v3_3
@@ -233,6 +234,7 @@ SOONG_CONFIG_qtidisplay_target_uses_unaligned_nv21_zsl ?= false
 SOONG_CONFIG_qtidisplay_target_uses_unaligned_ycrcb ?= false
 SOONG_CONFIG_qtidisplay_target_uses_ycrcb_camera_preview ?= false
 SOONG_CONFIG_qtidisplay_target_uses_ycrcb_venus_camera_preview ?= false
+SOONG_CONFIG_qtidisplay_target_needs_raw10_buffer_fix ?= false
 
 ifneq ($(TARGET_DISPLAY_SHIFT_HORIZONTAL),)
     SOONG_CONFIG_qtidisplay_shift_horizontal := $(TARGET_DISPLAY_SHIFT_HORIZONTAL)
@@ -279,6 +281,10 @@ ifeq ($(TARGET_USES_YCRCB_CAMERA_PREVIEW),true)
     SOONG_CONFIG_qtidisplay_target_uses_ycrcb_camera_preview := true
 else ifeq ($(TARGET_USES_YCRCB_VENUS_CAMERA_PREVIEW),true)
     SOONG_CONFIG_qtidisplay_target_uses_ycrcb_venus_camera_preview := true
+endif
+
+ifeq ($(TARGET_NEEDS_RAW10_BUFFER_FIX),true)
+    SOONG_CONFIG_qtidisplay_target_needs_raw10_buffer_fix := true
 endif
 
 # Enable DRM PP driver on UM platforms that support it
